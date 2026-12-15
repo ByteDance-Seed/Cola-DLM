@@ -360,7 +360,14 @@ def process_single_file(file_path, threshold, write_detail_files=True):
                         data["extracted_gen_word"] = word_gen
                         data["extracted_gt_word"] = word_gt
 
-                    elif filename in ["mmlu.jsonl", "obqa.jsonl", "race.jsonl", "siqa.jsonl"]:
+                    elif filename in [
+                        "mmlu.jsonl",
+                        "obqa.jsonl",
+                        "race.jsonl",
+                        "siqa.jsonl",
+                        "hellaswag.jsonl",
+                        "story_cloze.jsonl",
+                    ]:
                         choices = data.get("choices", [])
                         pred_choice = extract_mmlu_choice_letter(gen, choices)
                         gt_choice = extract_gt_mmlu_choice_letter(gt, choices)
